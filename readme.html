@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tidewright — Cẩm nang & Giới thiệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-abyss: #070e17;
+      --bg-deep: #0c1724;
+      --vellum: #f3ead3;
+      --vellum-dark: #e6d7b5;
+      --ink: #23190f;
+      --ink-muted: #54412c;
+      --brass: #c89d47;
+      --brass-bright: #f2c96b;
+      --brass-dark: #7d5b1e;
+      --lantern-glow: #ffae34;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, #162a42 0%, #09131e 48%, #040910 100%);
+      color: var(--ink);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 36px 18px 64px;
+    }
+
+    .parchment {
+      max-width: 860px;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.45), transparent 60%),
+        linear-gradient(180deg, var(--vellum) 0%, var(--vellum-dark) 100%);
+      border: 3px solid var(--brass);
+      border-radius: 10px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 2px rgba(125, 91, 30, 0.35),
+        inset 0 0 48px rgba(139, 102, 42, 0.16);
+      padding: 44px 48px;
+      position: relative;
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 2px solid rgba(125, 91, 30, 0.35);
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+    }
+
+    .title-group h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #1c1309;
+      line-height: 1.15;
+    }
+
+    .source-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .source-link a {
+      color: #7c4d0f;
+      text-decoration: none;
+      border-bottom: 1px dashed #7c4d0f;
+    }
+
+    .source-link a:hover {
+      color: #3d2404;
+      border-bottom-style: solid;
+    }
+
+    /* Nút PLAY phong cách đồng thau & ngọn đèn bão */
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      font-family: 'Cinzel', serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #1a1106;
+      background: linear-gradient(180deg, #ffe08a 0%, #d4a13b 55%, #a87822 100%);
+      border: 2px solid #5c3e0c;
+      border-radius: 6px;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.35),
+        0 0 22px rgba(255, 174, 52, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.42),
+        0 0 30px rgba(255, 190, 72, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .play-btn:active {
+      transform: translateY(1px);
+    }
+
+    .play-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    blockquote {
+      background: rgba(125, 91, 30, 0.09);
+      border-left: 4px solid var(--brass-dark);
+      padding: 16px 22px;
+      margin: 0 0 22px;
+      border-radius: 0 6px 6px 0;
+      color: #2f2112;
+    }
+
+    blockquote p + p {
+      margin-top: 8px;
+    }
+
+    .intro {
+      font-size: 1.12rem;
+      margin-bottom: 24px;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(125, 91, 30, 0.55), transparent);
+      margin: 28px 0;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      color: #1f1408;
+      margin: 28px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(125, 91, 30, 0.3);
+      letter-spacing: 0.03em;
+    }
+
+    h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: #3a2610;
+      margin: 22px 0 10px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      margin: 8px 0 16px 26px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: #7c4d0f;
+    }
+
+    .toc-box {
+      background: rgba(255, 252, 244, 0.45);
+      border: 1px solid rgba(125, 91, 30, 0.3);
+      border-radius: 6px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+    }
+
+    .toc-box h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .toc-box ul {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      background: rgba(255, 253, 247, 0.55);
+      border: 1px solid rgba(125, 91, 30, 0.38);
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(125, 91, 30, 0.25);
+      border-right: 1px solid rgba(125, 91, 30, 0.2);
+    }
+
+    th {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      background: rgba(125, 91, 30, 0.16);
+      color: #1f1408;
+    }
+
+    kbd, code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: rgba(45, 31, 14, 0.1);
+      border: 1px solid rgba(125, 91, 30, 0.35);
+      border-radius: 4px;
+      padding: 2px 6px;
+      color: #241709;
+    }
+
+    .footer-cta {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 2px solid rgba(125, 91, 30, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-note {
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 640px) {
+      .parchment {
+        padding: 26px 20px;
+      }
+      .title-group h1 {
+        font-size: 1.8rem;
+      }
+      .play-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="parchment">
+    <header class="header-bar">
+      <div class="title-group">
+        <h1>Tidewright</h1>
+        <div class="source-link">
+          Nguồn: <a href="https://github.com/ngothanhtung" target="_blank" rel="noopener noreferrer">https://github.com/ngothanhtung</a>
+        </div>
+      </div>
+
+      <!-- Thay href="tidewright.html" bằng đường dẫn trang playgame thực tế nếu cần -->
+      <a class="play-btn" href="https://hqphuc.github.io/tidewright/" title="Bắt đầu chơi Tidewright">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        PLAY
+      </a>
+    </header>
+
+    <blockquote>
+      <p><em>The Long Gale has put out every light in the Thrumming Isles. You carry the last flame.</em></p>
+      <p>Cơn Bão Dài đã dập tắt mọi ngọn đèn trên quần đảo Thrumming. Bạn mang ngọn lửa cuối cùng.</p>
+    </blockquote>
+
+    <p class="intro">
+      <strong>Tidewright</strong> là một game 3D chạy trên trình duyệt: bạn điều khiển một chiếc thuyền buồm nhỏ băng qua biển bão ban đêm để thắp lại các ngọn hải đăng.
+    </p>
+
+    <section class="toc-box">
+      <h2>Mục lục</h2>
+      <ul>
+        <li><a href="#noi-dung-game">Nội dung game</a></li>
+        <li><a href="#dieu-khien">Điều khiển</a></li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section id="noi-dung-game">
+      <h2>Nội dung game</h2>
+
+      <h3>Bối cảnh</h3>
+      <p>
+        Quần đảo <strong>Thrumming Isles</strong> chìm trong một cơn bão kéo dài. Người chơi là một <em>tidewright</em> trùm mũ trùm đầu, ngồi lái chiếc thuyền gỗ nhỏ mang theo một chiếc đèn bão ở mũi thuyền: đó là ngọn lửa cuối cùng còn cháy.
+      </p>
+
+      <h3>Mục tiêu</h3>
+      <ol>
+        <li>
+          <strong>Thắp 5 ngọn hải đăng vòng ngoài</strong> trên 5 hòn đảo:
+          <table>
+            <thead>
+              <tr>
+                <th>Đảo</th>
+                <th>Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gull's Rest</td>
+                <td>đảo thấp phía tây nam</td>
+              </tr>
+              <tr>
+                <td>Corrie Skerry</td>
+                <td>đảo nhiều đỉnh phía tây bắc</td>
+              </tr>
+              <tr>
+                <td>Mourn Holm</td>
+                <td>xa nhất về phía bắc</td>
+              </tr>
+              <tr>
+                <td>Saltlathe</td>
+                <td>phía đông, vách thoải</td>
+              </tr>
+              <tr>
+                <td>Thrum Rock</td>
+                <td>phía đông nam, đá lởm chởm</td>
+              </tr>
+            </tbody>
+          </table>
+        </li>
+        <li>
+          Mỗi ngọn hải đăng có một <strong>vòng phao (kindling ring)</strong>. Lái thuyền vào giữa vòng, giảm tốc và <strong>giữ phím Space</strong> khoảng 3 giây để mồi lửa.
+        </li>
+        <li>
+          Khi đủ 5 ngọn, cơn bão dồn sức cuối cùng về đảo trung tâm <strong>Lanternhead</strong>. Thắp <strong>The Heartlight</strong> (ngọn đèn trung tâm) sẽ phá tan cơn bão: một vòng sáng lan ra tới tận chân trời, rồi bình minh lên.
+        </li>
+        <li>
+          Sau phần kết, có thể chọn <strong>"Sail on"</strong> để tiếp tục tự do dạo quanh quần đảo đã sáng đèn.
+        </li>
+      </ol>
+
+      <h3>Cơ chế sinh tồn</h3>
+      <ul>
+        <li>
+          <strong>Dầu đèn (oil):</strong> cạn dần theo thời gian (~7 phút nếu trời không mưa) và cạn nhanh hơn khi mưa. Nạp lại bằng cách vớt các <strong>phao storm-glass</strong> phát sáng trôi trên biển, hoặc thắp một ngọn hải đăng. Đèn tắt thì người chơi được hồi sinh tại ngọn hải đăng gần nhất đã thắp.
+        </li>
+        <li>
+          <strong>Thân thuyền (hull):</strong> hư hại khi va vào đá hoặc bờ với tốc độ đủ lớn, và được sửa dần khi neo đậu tại hải đăng đã thắp.
+        </li>
+        <li>
+          <strong>The Maw:</strong> một xoáy nước nguy hiểm kéo thuyền vào. Phải giữ buồm và lái cắt ngang dòng chảy.
+        </li>
+        <li>
+          <strong>Rìa thế giới:</strong> đi quá xa (~1250 m) thì cơn bão đẩy thuyền quay lại.
+        </li>
+        <li>
+          Đá ngầm và các bãi đá hoang (The Teeth, Widow's Comb, Hag Stones, Gannet Stacks) rải rác khắp vùng biển.
+        </li>
+      </ul>
+
+      <h3>Mô phỏng thuyền buồm</h3>
+      <p>Game mô phỏng việc đi buồm theo lối "arcade nhưng có cơ sở":</p>
+      <ul>
+        <li>
+          <strong>Góc gió (points of sail):</strong> tốc độ phụ thuộc góc giữa hướng thuyền và hướng gió. Nhanh nhất ở <em>broad reach</em> (gió xiên sau, tối đa ~11 m/s).
+        </li>
+        <li>
+          <strong>In irons:</strong> không thể đi thẳng ngược gió; buồm phất phơ và thuyền chỉ được đẩy chậm bằng mái chèo (~2,9 m/s).
+        </li>
+        <li>
+          <strong>Gybe:</strong> cần buồm tự lật mạn khi gió đổi bên.
+        </li>
+        <li>
+          <strong>Lướt sóng:</strong> độ dốc sóng dọc sống thuyền đẩy thuyền tăng/giảm tốc. Thân thuyền nhấp nhô, chúc, nghiêng theo mô hình lò xo–giảm chấn (heave/pitch/roll).
+        </li>
+        <li>
+          <strong>Weather director:</strong> điều phối các cơn giật gió (gust), mưa giông (squall), sấm chớp, và cường độ bão giảm dần theo tiến độ (mỗi ngọn đèn được thắp làm bão dịu đi).
+        </li>
+      </ul>
+
+      <h3>Giao diện</h3>
+      <p>
+        Phong cách <strong>"đồng thau &amp; giấy da" (brass-and-vellum)</strong>: màn hình tiêu đề, HUD dạng la bàn dải băng, đồng hồ dầu/thân thuyền, <strong>hải đồ (sea chart)</strong> vẽ trên canvas 2D, màn hình tạm dừng và phần kết. Có chế độ <strong>cảm ứng</strong> (joystick ảo + nút Kindle) tự bật khi chạm màn hình.
+      </p>
+    </section>
+
+    <hr />
+
+    <section id="dieu-khien">
+      <h2>Điều khiển</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Phím</th>
+            <th>Chức năng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>A</kbd> / <kbd>D</kbd> hoặc <kbd>←</kbd> / <kbd>→</kbd></td>
+            <td>Bẻ lái</td>
+          </tr>
+          <tr>
+            <td><kbd>W</kbd> / <kbd>S</kbd> hoặc <kbd>↑</kbd> / <kbd>↓</kbd></td>
+            <td>Kéo thêm buồm / hạ bớt buồm</td>
+          </tr>
+          <tr>
+            <td><kbd>Space</kbd> (giữ)</td>
+            <td>Mồi lửa hải đăng khi ở trong vòng phao</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Mở/đóng hải đồ</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Bật/tắt âm thanh (lưu trong <code>localStorage</code>)</td>
+          </tr>
+          <tr>
+            <td><kbd>Esc</kbd> / <kbd>P</kbd></td>
+            <td>Tạm dừng</td>
+          </tr>
+          <tr>
+            <td><kbd>Enter</kbd> / <kbd>Space</kbd></td>
+            <td>Bắt đầu ở màn hình tiêu đề</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        <strong>Cảm ứng:</strong> ngón cái trái là cần lái (trượt ngang để lái, đẩy lên để thêm buồm), ngón cái phải giữ nút <strong>Kindle</strong>, kéo trên mặt biển để xoay camera.
+      </p>
+    </section>
+
+    <div class="footer-cta">
+      <span class="footer-note">Sẵn sàng căng buồm vượt Cơn Bão Dài?</span>
+      <a class="play-btn" href="https://hqphuc.github.io/tidewright/" title="Bắt đầu chơi Tidewright">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        PLAY
+      </a>
+    </div>
+  </main>
+</body>
+</html>
